@@ -1,0 +1,111 @@
+\documentclass[
+  headings=optiontotocandhead,
+  twoside,
+  openright,
+  numbers=noenddot,
+  toc=flat,
+  11pt,
+  parskip=full,
+  listof=flat,
+  bibliography=totoc,
+  a4paper,
+  DIV=14,
+  BCOR=22mm,
+  headheight=5mm,
+  headinclude=true,
+]{scrartcl}
+
+% \usepackage{fontspec}
+% \usepackage{titlesec}
+\usepackage{float}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[main=ngerman]{babel} %texlive-langgerman muss installiert sein
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{relsize}
+\usepackage{lastpage}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplots}
+\usepgfplotslibrary{polar}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={.}}
+
+% \input{glyphtounicode}
+% \pdfgentounicode=1
+
+\clubpenalty = 1000 % Schusterjungen verhindern
+\widowpenalty = 1000 % Hurenkinder verhindern
+\displaywidowpenalty = 1000
+
+\graphicspath{{./assets/}{./plotting/}}
+
+\newcommand{\kopfbild}{\voffset7mm\includegraphics[width=25mm]{TU_Logo_RGB}}
+\newcommand{\kopftitel}{\sffamily{\textbf{\large{Laborprotokoll Kritische Daten}}}}
+
+\usepackage[automark,footsepline,plainfootsepline]{scrlayer-scrpage}
+\setkomafont{pageheadfoot}{\normalcolor\footnotesize\scshape}
+\setkomafont{pagenumber}{\normalfont\normalsize}
+\clearpairofpagestyles
+\ihead{\headmark}
+\ihead{\kopfbild}
+\ohead{\kopftitel}
+\ifoot{\smaller{David Koch, Paul Vetter}}
+\ofoot{Seite \pagemark/\pageref{LastPage}}
+
+\title{Laborprotokoll Kritische Daten}
+\author{David Koch, Paul Vetter}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\maketitle
+\tableofcontents
+\end{titlepage}
+
+\setcounter{page}{2}
+\renewcommand{\thepage}{\the\numexpr\value{page}-1\relax}
+
+\section{TODO}
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{c S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1]}
+    \toprule
+    \multicolumn{1}{c}{TODO} & \multicolumn{6}{c}{Druck [bar]} \\
+    \cmidrule(lr){2-7}
+    & {$T = \SI{18.5}{\celsius}$} & {$T = \SI{29.1}{\celsius}$} & {$T = \SI{34.75}{\celsius}$} & {$T = \SI{39.3}{\celsius}$} & {$T = \SI{44.23}{\celsius}$} & {$T = \SI{49.8}{\celsius}$} \\
+    \midrule
+    8 mm  & 19.9 & 25.8 & 29.4 & 31.4 & 33.4 & 35.4 \\
+    9 mm  & 19.9 & {--} & {--} & {--} & {--} & {--} \\
+    10 mm & 19.7 & 25   & 27.6 & 29   & 31.9 & 32.3 \\
+    11 mm & 19.6 & {--} & {--} & {--} & {--} & {--} \\
+    12 mm & 19.4 & 24   & 25.6 & 26.9 & 28.1 & 29.7 \\
+    13 mm & 19.2 & {--} & {--} & {--} & {--} & {--} \\
+    14 mm & 19.1 & 22.6 & 23.9 & 24.8 & 25.9 & 27.2 \\
+    16 mm & 18.8 & {--} & {--} & {--} & {--} & {--} \\
+    17 mm & {--} & 20.4 & 21.2 & 22.1 & 23   & 24   \\
+    18 mm & 18.0 & {--} & {--} & {--} & {--} & {--} \\
+    20 mm & 17.0 & 18.4 & 19.2 & 20   & 20.7 & 21.6 \\
+    22 mm & 16.1 & {--} & {--} & {--} & {--} & {--} \\
+    24 mm & 15.2 & 16.3 & 17.0 & 17.5 & 18.1 & 19   \\
+    28 mm & 13.7 & 14.6 & 15.1 & 15.6 & 16   & 16.9 \\
+    32 mm & 12.3 & 13.1 & 13.7 & 14   & 14.2 & 15   \\
+    36 mm & 11.2 & 12   & 12.4 & 12.7 & 13   & 13.7 \\
+    40 mm & 10.3 & 11   & 11.3 & 11.6 & 11.9 & 12.4 \\
+    44 mm & 9.4  & 10   & 10.2 & 10.6 & 11   & 11.3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{TODO}
+  \label{tab:rohdaten}
+\end{table}
+
+\end{document}
