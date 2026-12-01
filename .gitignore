@@ -4,7 +4,7 @@
 *.bbl
 *.bcf
 *.blg
-*.pdf
+*Protokoll.pdf
 *.tex.swp
 
 *.lof
